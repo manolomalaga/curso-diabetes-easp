@@ -54,12 +54,20 @@ function planDiabetes(){nav('plan-diabetes');app.innerHTML=`
  </section>
 <style>
 .pidma-slide{display:block;width:100%;border:0;padding:0;background:transparent;cursor:pointer;border-radius:8px;color:inherit}.pidma-slide:focus-visible,.pidma-viewer:focus-visible{outline:2px solid #ffa523;outline-offset:3px}.pidma-viewer:fullscreen,.pidma-viewer.pidma-expanded{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;width:100%;height:100%;max-width:none!important;margin:0!important;padding:10px;box-sizing:border-box;background:#091731;color:#fff}.pidma-viewer.pidma-expanded{position:fixed;inset:0;z-index:10000;height:100dvh}.pidma-lock{overflow:hidden}.pidma-viewer:fullscreen .pidma-slide,.pidma-viewer.pidma-expanded .pidma-slide{display:grid;place-items:center;grid-row:2;min-height:0}.pidma-viewer:fullscreen img,.pidma-viewer.pidma-expanded img{height:100%!important;width:100%!important;min-height:0;object-fit:contain}.pidma-viewer:fullscreen .row,.pidma-viewer.pidma-expanded .row{grid-row:3;justify-content:center}.pidma-viewer:fullscreen [role=status],.pidma-viewer.pidma-expanded [role=status]{grid-row:1;max-height:25vh;overflow:auto;margin:0}.pidma-viewer:not(:fullscreen):not(.pidma-expanded) .pidma-slide:hover{filter:brightness(1.05)}
+
+.pidma-mobile-hint{display:none}.pidma-hidden-exit{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+@media (any-pointer:coarse),(max-width:700px){
+.pidma-mobile-hint{display:block}.pidma-viewer:fullscreen,.pidma-viewer.pidma-expanded{display:grid;grid-template:1fr / 1fr;gap:0;padding:0;background:#000;touch-action:none}.pidma-viewer.pidma-expanded{width:100vw!important;height:100dvh}.pidma-viewer:fullscreen .pidma-slide,.pidma-viewer.pidma-expanded .pidma-slide{grid-area:1/1;width:min(100%,calc(100dvh * var(--pidma-ratio)));max-height:100%;aspect-ratio:var(--pidma-ratio);height:auto;place-self:center;border-radius:0;min-width:0;-webkit-tap-highlight-color:transparent}.pidma-viewer:fullscreen img,.pidma-viewer.pidma-expanded img{border-radius:0!important}.pidma-viewer:fullscreen .row,.pidma-viewer.pidma-expanded .row{display:none}.pidma-viewer:fullscreen [role=status],.pidma-viewer.pidma-expanded [role=status]{position:absolute;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));padding:.7rem;background:#091731f5;color:#fff;border:1px solid #8598b6;border-radius:8px;max-height:42dvh;z-index:1;pointer-events:none;opacity:0}.pidma-viewer.pidma-show-note [role=status]:not([hidden]){opacity:1}.pidma-viewer:fullscreen .pidma-hidden-exit:focus-visible,.pidma-viewer.pidma-expanded .pidma-hidden-exit:focus-visible{clip-path:none;width:auto!important;height:auto!important;z-index:2;inset:8px auto auto 8px}.pidma-viewer:not(:fullscreen):not(.pidma-expanded) .pidma-hidden-exit{display:none}
+}
+@media (any-pointer:fine) and (min-width:701px){.pidma-hidden-exit{display:none}}
 </style>
  <section class="card" aria-labelledby="pidma-presentacion-larga" style="margin-top:20px">
  <h2 id="pidma-presentacion-larga" style="margin-top:0">Presentación completa · 30 diapositivas</h2>
  <p class="sub">Material formativo no oficial generado en NotebookLM. No sustituye los protocolos del SAS ni la valoración clínica individual. Las aclaraciones del visor acompañan al original allí donde hacen falta.</p>
+ <p class="sub pidma-mobile-hint">A pantalla completa: toca la imagen para avanzar, desliza hacia abajo para salir o hacia arriba para ver la aclaración. También puedes tocar un margen negro para salir.</p>
  <div id="pidma-30-visor" class="pidma-viewer" tabindex="0" aria-label="Visor de 30 diapositivas. Flecha derecha para avanzar, izquierda para retroceder." style="max-width:900px">
  <p id="pidma-30-note" class="sub" role="status" hidden></p>
+ <button type="button" class="btn pidma-hidden-exit">Salir de pantalla completa</button>
  <button type="button" class="pidma-slide" aria-label="Avanzar diapositiva">
  <img id="pidma-30-img" src="pidma-30/01.jpg" width="1217" height="685" loading="lazy" alt="Portada: III Plan Integral de Diabetes de Andalucía 2026–2030" style="display:block;width:100%;height:auto;border-radius:8px">
  </button>
@@ -69,8 +77,10 @@ function planDiabetes(){nav('plan-diabetes');app.innerHTML=`
  <section class="card" aria-labelledby="pidma-presentacion-breve" style="margin-top:20px">
  <h2 id="pidma-presentacion-breve" style="margin-top:0">Presentación breve · 13 diapositivas</h2>
  <p class="sub">Versión de consulta del PowerPoint original. Material formativo no oficial.</p>
+ <p class="sub pidma-mobile-hint">A pantalla completa: toca la imagen para avanzar, desliza hacia abajo para salir o hacia arriba para ver la aclaración. También puedes tocar un margen negro para salir.</p>
  <div id="pidma-13-visor" class="pidma-viewer" tabindex="0" aria-label="Visor de 13 diapositivas. Flecha derecha para avanzar, izquierda para retroceder." style="max-width:900px;margin-bottom:14px">
  <p id="pidma-13-note" class="sub" role="status" hidden></p>
+ <button type="button" class="btn pidma-hidden-exit">Salir de pantalla completa</button>
  <button type="button" class="pidma-slide" aria-label="Avanzar diapositiva">
  <img id="pidma-13-img" src="pidma-13/01.jpg" width="1024" height="576" loading="lazy" alt="Portada: III Plan Integral de Diabetes de Andalucía 2026–2030" style="display:block;width:100%;height:auto;border-radius:8px">
  </button>
@@ -97,16 +107,23 @@ function planDiabetes(){nav('plan-diabetes');app.innerHTML=`
  const completeNotes={3:'La integración entre atención primaria y hospitalaria es una línea de trabajo del nuevo plan; esta presentación no acredita que la red esté ya plenamente integrada.',5:'El dato de 668.188 diagnósticos es de 2015. El plan también recoge para 2024 844.524 personas de todas las edades (9,57 %). La estimación de diabetes tipo 1 usa un indicador indirecto. Las cifras no tienen el mismo año, población ni método (pp. 34 y 43 del plan).',11:'Aclaración: la UE autorizó teplizumab el 8 de enero de 2026 para retrasar el estadio 3 de la diabetes tipo 1 a partir de los 8 años, con diagnóstico en estadio 2. La autorización europea, la financiación en España y la disponibilidad local son cuestiones distintas. Un cribado positivo no equivale a una indicación.',16:'El plan informa de un descenso histórico aproximado del 70 % en afiliación a la ONCE debida a retinopatía y en frecuencia de retinopatía entre sus miembros desde el inicio del programa. No es una estimación causal ni un resultado del plan 2026–2030 (plan, p. 69).',20:'La medida 6.1.6 incluye una comisión y una consulta conjunta de transición, con recaptación proactiva. El plan la describe como medida prevista, no acredita que ya se aplique en todos los centros.',21:'El acceso a sistemas automatizados se recoge como medida del plan para gestantes con DM1 o en programación activa de embarazo. La diapositiva no acredita su disponibilidad en todos los centros ni sustituye la valoración clínica.',26:'Corrección: el plan fue aprobado por Orden firmada el 13/11/2026. El Acuerdo del Consejo de Gobierno del 18/11/2026 tomó conocimiento de la aprobación.',28:'Los umbrales de HbA1c del cuadro de mando son indicadores de evaluación del plan, no metas aplicables a todos los pacientes.',29:'Estos datos históricos describen asociaciones; no prueban por sí solos que el cribado o el uso de sensores causaran los cambios, ni son resultados del plan 2026–2030.'};
  function viewer(id,slides,notes){
   let pos=0;const prev=$('#pidma-'+id+'-prev'),next=$('#pidma-'+id+'-next'),image=$('#pidma-'+id+'-img'),count=$('#pidma-'+id+'-count'),note=$('#pidma-'+id+'-note');
-  function move(n){pos=Math.max(0,Math.min(slides.length-1,n));image.src='pidma-'+id+'/'+String(pos+1).padStart(2,'0')+'.jpg';image.alt=slides[pos];count.textContent='Diapositiva '+(pos+1)+' de '+slides.length;prev.disabled=pos===0;next.disabled=pos===slides.length-1;note.textContent=notes[pos+1]||'';note.hidden=!note.textContent;}
+  function move(n){box.classList.remove('pidma-show-note');pos=Math.max(0,Math.min(slides.length-1,n));image.src='pidma-'+id+'/'+String(pos+1).padStart(2,'0')+'.jpg';image.alt=slides[pos];count.textContent='Diapositiva '+(pos+1)+' de '+slides.length;prev.disabled=pos===0;next.disabled=pos===slides.length-1;note.textContent=notes[pos+1]||'';note.hidden=!note.textContent;}
   const box=$('#pidma-'+id+'-visor'), full=$('#pidma-'+id+'-full'),slide=image.closest('button');
+  const cleanMobile=matchMedia('(any-pointer:coarse),(max-width:700px)');let sw=null,noClickUntil=0;
+  box.style.setProperty('--pidma-ratio',Number(image.getAttribute('width'))/Number(image.getAttribute('height')));
+  box.querySelector('.pidma-hidden-exit').onclick=exit;
+  box.addEventListener('click',e=>{if(active()&&cleanMobile.matches&&e.target===box&&performance.now()>=noClickUntil)exit();});
+  box.addEventListener('touchstart',e=>{if(active()&&cleanMobile.matches&&e.touches.length===1){const t=e.touches[0];sw=[t.clientX,t.clientY];}else sw=null;},{passive:true});
+  box.addEventListener('touchend',e=>{if(!sw)return;const [x,y]=sw;sw=null;const t=e.changedTouches[0],dy=t.clientY-y,dx=t.clientX-x;if(Math.abs(dy)<45||Math.abs(dy)<Math.abs(dx))return;noClickUntil=performance.now()+450;if(e.cancelable)e.preventDefault();if(dy>0)exit();else if(!note.hidden)box.classList.toggle('pidma-show-note');},{passive:false});
+  box.addEventListener('touchcancel',()=>{sw=null;},{passive:true});
   function active(){return document.fullscreenElement===box||box.classList.contains('pidma-expanded');}
-  function sync(){const on=active();full.textContent=on?'Salir de pantalla completa':'Pantalla completa';full.setAttribute('aria-pressed',String(on));document.body.classList.toggle('pidma-lock',!!document.querySelector('.pidma-expanded'));}
+  function sync(){const on=active();if(!on)box.classList.remove('pidma-show-note');full.textContent=on?'Salir de pantalla completa':'Pantalla completa';full.setAttribute('aria-pressed',String(on));document.body.classList.toggle('pidma-lock',!!document.querySelector('.pidma-expanded'));}
   function exit(){if(document.fullscreenElement===box){document.exitFullscreen().catch(()=>sync());}else{box.classList.remove('pidma-expanded');sync();full.focus({preventScroll:true});}}
   box.addEventListener('fullscreenchange',sync);
   full.onclick=async()=>{if(active()){exit();return;}try{if(!box.requestFullscreen)throw Error();await box.requestFullscreen();}catch{box.classList.add('pidma-expanded');}sync();box.focus({preventScroll:true});};
   function nextSlide(){if(pos<slides.length-1)move(pos+1);}
-  slide.onclick=nextSlide;
-  box.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(pos+(e.key==='ArrowRight'?1:-1));}else if(e.key==='Escape'&&box.classList.contains('pidma-expanded')){e.preventDefault();exit();}});
+  slide.onclick=()=>{if(performance.now()>=noClickUntil)nextSlide();};
+  box.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key.toLowerCase()==='n'&&active()&&cleanMobile.matches&&!note.hidden){box.classList.toggle('pidma-show-note');}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(pos+(e.key==='ArrowRight'?1:-1));}else if(e.key==='Escape'&&box.classList.contains('pidma-expanded')){e.preventDefault();exit();}});
   prev.onclick=()=>move(pos-1);next.onclick=nextSlide;
  }
  const briefSlides=['Portada','Antecedentes','Alcance y destinatarios','Tres líneas y diez programas','Prevención y diagnóstico','Educación terapéutica','Coordinación de cuidados','Cribado de complicaciones','Tecnología y complejidad','Desarrollo profesional','Indicadores del plan','Contexto y acciones previstas','Fuentes y aviso formativo'];
