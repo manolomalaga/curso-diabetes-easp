@@ -52,22 +52,30 @@ function planDiabetes(){nav('plan-diabetes');app.innerHTML=`
    <video class="vid" style="width:100%;aspect-ratio:16/9;background:#091731" controls playsinline preload="metadata" poster="pidma-2026-portada.jpg" aria-label="Resumen formativo del III Plan Andaluz de Diabetes"><source src="pidma-2026-video.mp4" type="video/mp4"></video>
    <p><a href="pidma-2026-video.mp4">Abrir el vídeo MP4</a></p>
  </section>
+<style>
+.pidma-slide{display:block;width:100%;border:0;padding:0;background:transparent;cursor:pointer;border-radius:8px;color:inherit}.pidma-slide:focus-visible,.pidma-viewer:focus-visible{outline:2px solid #ffa523;outline-offset:3px}.pidma-viewer:fullscreen,.pidma-viewer.pidma-expanded{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;width:100%;height:100%;max-width:none!important;margin:0!important;padding:10px;box-sizing:border-box;background:#091731;color:#fff}.pidma-viewer.pidma-expanded{position:fixed;inset:0;z-index:10000;height:100dvh}.pidma-lock{overflow:hidden}.pidma-viewer:fullscreen .pidma-slide,.pidma-viewer.pidma-expanded .pidma-slide{display:grid;place-items:center;grid-row:2;min-height:0}.pidma-viewer:fullscreen img,.pidma-viewer.pidma-expanded img{height:100%!important;width:100%!important;min-height:0;object-fit:contain}.pidma-viewer:fullscreen .row,.pidma-viewer.pidma-expanded .row{grid-row:3;justify-content:center}.pidma-viewer:fullscreen [role=status],.pidma-viewer.pidma-expanded [role=status]{grid-row:1;max-height:25vh;overflow:auto;margin:0}.pidma-viewer:not(:fullscreen):not(.pidma-expanded) .pidma-slide:hover{filter:brightness(1.05)}
+</style>
  <section class="card" aria-labelledby="pidma-presentacion-larga" style="margin-top:20px">
  <h2 id="pidma-presentacion-larga" style="margin-top:0">Presentación completa · 30 diapositivas</h2>
  <p class="sub">Material formativo no oficial generado en NotebookLM. No sustituye los protocolos del SAS ni la valoración clínica individual. Las aclaraciones del visor acompañan al original allí donde hacen falta.</p>
- <div id="pidma-30-visor" style="max-width:900px">
+ <div id="pidma-30-visor" class="pidma-viewer" tabindex="0" aria-label="Visor de 30 diapositivas. Flecha derecha para avanzar, izquierda para retroceder." style="max-width:900px">
  <p id="pidma-30-note" class="sub" role="status" hidden></p>
+ <button type="button" class="pidma-slide" aria-label="Avanzar diapositiva">
  <img id="pidma-30-img" src="pidma-30/01.jpg" width="1217" height="685" loading="lazy" alt="Portada: III Plan Integral de Diabetes de Andalucía 2026–2030" style="display:block;width:100%;height:auto;border-radius:8px">
- <div class="row" style="margin-top:10px"><button class="btn sec" id="pidma-30-prev" disabled>Anterior</button><span class="sub" id="pidma-30-count" aria-live="polite">Diapositiva 1 de 30</span><button class="btn sec" id="pidma-30-next">Siguiente</button></div>
+ </button>
+ <div class="row" style="margin-top:10px"><button class="btn sec" id="pidma-30-prev" disabled>Anterior</button><span class="sub" id="pidma-30-count" aria-live="polite">Diapositiva 1 de 30</span><button class="btn sec" id="pidma-30-next">Siguiente</button><button type="button" class="btn sec" id="pidma-30-full" aria-pressed="false">Pantalla completa</button></div>
  </div>
  </section>
  <section class="card" aria-labelledby="pidma-presentacion-breve" style="margin-top:20px">
  <h2 id="pidma-presentacion-breve" style="margin-top:0">Presentación breve · 13 diapositivas</h2>
  <p class="sub">Versión de consulta del PowerPoint original. Material formativo no oficial.</p>
- <div id="pidma-13-visor" style="max-width:900px;margin-bottom:14px">
- <img id="pidma-13-img" src="pidma-13/01.jpg" width="1024" height="576" loading="lazy" alt="Portada: III Plan Integral de Diabetes de Andalucía 2026–2030" style="display:block;width:100%;height:auto;border-radius:8px">
- <div class="row" style="margin-top:10px"><button class="btn sec" id="pidma-13-prev" disabled>Anterior</button><span class="sub" id="pidma-13-count" aria-live="polite">Diapositiva 1 de 13</span><button class="btn sec" id="pidma-13-next">Siguiente</button></div>
+ <div id="pidma-13-visor" class="pidma-viewer" tabindex="0" aria-label="Visor de 13 diapositivas. Flecha derecha para avanzar, izquierda para retroceder." style="max-width:900px;margin-bottom:14px">
  <p id="pidma-13-note" class="sub" role="status" hidden></p>
+ <button type="button" class="pidma-slide" aria-label="Avanzar diapositiva">
+ <img id="pidma-13-img" src="pidma-13/01.jpg" width="1024" height="576" loading="lazy" alt="Portada: III Plan Integral de Diabetes de Andalucía 2026–2030" style="display:block;width:100%;height:auto;border-radius:8px">
+ </button>
+ <div class="row" style="margin-top:10px"><button class="btn sec" id="pidma-13-prev" disabled>Anterior</button><span class="sub" id="pidma-13-count" aria-live="polite">Diapositiva 1 de 13</span><button class="btn sec" id="pidma-13-next">Siguiente</button><button type="button" class="btn sec" id="pidma-13-full" aria-pressed="false">Pantalla completa</button></div>
+
  </div>
  <div class="row"><a class="btn" href="pidma-presentacion-13-consulta.pdf">Abrir presentación (PDF)</a><a class="btn sec" href="pidma-presentacion-13.pptx" download>Descargar PowerPoint original</a></div>
  </section>
@@ -90,12 +98,21 @@ function planDiabetes(){nav('plan-diabetes');app.innerHTML=`
  function viewer(id,slides,notes){
   let pos=0;const prev=$('#pidma-'+id+'-prev'),next=$('#pidma-'+id+'-next'),image=$('#pidma-'+id+'-img'),count=$('#pidma-'+id+'-count'),note=$('#pidma-'+id+'-note');
   function move(n){pos=Math.max(0,Math.min(slides.length-1,n));image.src='pidma-'+id+'/'+String(pos+1).padStart(2,'0')+'.jpg';image.alt=slides[pos];count.textContent='Diapositiva '+(pos+1)+' de '+slides.length;prev.disabled=pos===0;next.disabled=pos===slides.length-1;note.textContent=notes[pos+1]||'';note.hidden=!note.textContent;}
-  prev.onclick=()=>move(pos-1);next.onclick=()=>move(pos+1);
+  const box=$('#pidma-'+id+'-visor'), full=$('#pidma-'+id+'-full'),slide=image.closest('button');
+  function active(){return document.fullscreenElement===box||box.classList.contains('pidma-expanded');}
+  function sync(){const on=active();full.textContent=on?'Salir de pantalla completa':'Pantalla completa';full.setAttribute('aria-pressed',String(on));document.body.classList.toggle('pidma-lock',!!document.querySelector('.pidma-expanded'));}
+  function exit(){if(document.fullscreenElement===box){document.exitFullscreen().catch(()=>sync());}else{box.classList.remove('pidma-expanded');sync();full.focus({preventScroll:true});}}
+  box.addEventListener('fullscreenchange',sync);
+  full.onclick=async()=>{if(active()){exit();return;}try{if(!box.requestFullscreen)throw Error();await box.requestFullscreen();}catch{box.classList.add('pidma-expanded');}sync();box.focus({preventScroll:true});};
+  function nextSlide(){if(pos<slides.length-1)move(pos+1);}
+  slide.onclick=nextSlide;
+  box.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(pos+(e.key==='ArrowRight'?1:-1));}else if(e.key==='Escape'&&box.classList.contains('pidma-expanded')){e.preventDefault();exit();}});
+  prev.onclick=()=>move(pos-1);next.onclick=nextSlide;
  }
  const briefSlides=['Portada','Antecedentes','Alcance y destinatarios','Tres líneas y diez programas','Prevención y diagnóstico','Educación terapéutica','Coordinación de cuidados','Cribado de complicaciones','Tecnología y complejidad','Desarrollo profesional','Indicadores del plan','Contexto y acciones previstas','Fuentes y aviso formativo'];
  const briefNotes={4:'La línea III agrupa la formación y el desarrollo profesional, la investigación y la innovación (programas 8–10). El seguimiento, la evaluación y el cuadro de mando tienen un apartado propio en el plan oficial (pp. 119–121).',8:'Fuente: III PIDMA 2026–2030, p. 112 (medidas 4.2.3 a 4.2.6 y 4.3.3) y p. 120 (tabla 7, indicadores). El plan prevé estas medidas; la diapositiva no acredita que estén implantadas. La sigla oficial es PDPRD.',11:'El título de la diapositiva sitúa el cuadro de mando en la línea III. En el plan oficial pertenece al apartado independiente «Seguimiento y evaluación» (pp. 119–121). Los valores de HbA1c que se muestran son indicadores de evaluación del plan, no objetivos terapéuticos individuales.'};
  viewer(30,completeSlides,completeNotes);
  viewer(13,briefSlides,briefNotes);
 }
-function route(){const h=location.hash.replace(/^#\/?/,'');window.scrollTo(0,0);if(!h)home();else if(h==='examen')exam();else if(h==='documentos')docsPage();else if(h==='plan-diabetes')planDiabetes();else unit(h)}
+function route(){document.body.classList.remove('pidma-lock');const h=location.hash.replace(/^#\/?/,'');window.scrollTo(0,0);if(!h)home();else if(h==='examen')exam();else if(h==='documentos')docsPage();else if(h==='plan-diabetes')planDiabetes();else unit(h)}
 addEventListener('hashchange',route);route();
