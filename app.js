@@ -46,6 +46,12 @@ function planDiabetes(){nav('plan-diabetes');app.innerHTML=`
   <li><a href="https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/PIDMA_v5%20maquetado.pdf">Texto íntegro del III Plan (PDF)</a></li>
   <li><a href="https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Orden%20aprobaci%C3%B3n%20%288%29.pdf">Orden de aprobación (PDF)</a></li>
  </ul>
+ <section class="card" id="video-pidma" aria-labelledby="video-pidma-titulo">
+   <h2 id="video-pidma-titulo" style="margin-top:0">Vídeo · El Plan Andaluz de Diabetes en 10 minutos</h2>
+   <p class="sub">Resumen formativo no oficial (9 min 48 s). No es una pieza emitida por la Junta de Andalucía. <a href="https://www.juntadeandalucia.es/organismos/presidenciasanidadyemergencias/consejeria/transparencia/planificacion-evaluacion-estadistica/planes/detalle/679528.html">Consulta el plan vigente</a>.</p>
+   <video class="vid" style="width:100%;aspect-ratio:16/9;background:#091731" controls playsinline preload="metadata" poster="pidma-2026-portada.jpg" aria-label="Resumen formativo del III Plan Andaluz de Diabetes"><source src="pidma-2026-video.mp4" type="video/mp4"></video>
+   <p><a href="pidma-2026-video.mp4">Abrir el vídeo MP4</a></p>
+ </section>
  <h2>Revisión rápida · 2024–2026</h2>
  <div class="card"><h3>Actuación enfermera en diabetes en Atención Primaria</h3>
  <p class="sub">Publicada el 11 de diciembre de 2026. Síntesis de ocho referencias sobre autocuidado, seguimiento y complicaciones, con foco en adultos con diabetes tipo 2. No es una revisión sistemática.</p>
