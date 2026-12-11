@@ -2,11 +2,11 @@ const C=window.CURSO,$=s=>document.querySelector(s),app=$('#app');
 $('#fuentes').textContent=C.fuentes;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function nav(cur){$('#nav').innerHTML=C.uds.map(u=>`<a href="#/${u.id}" class="${cur===u.id?'on':''}">UD${u.n}</a>`).join('')+`<a href="#/examen" class="${cur==='examen'?'on':''}">Examen</a><a href="#/documentos" class="${cur==='documentos'?'on':''}">Documentos</a>`}
+function nav(cur){$('#nav').innerHTML=C.uds.map(u=>`<a href="#/${u.id}" class="${cur===u.id?'on':''}">UD${u.n}</a>`).join('')+`<a href="#/examen" class="${cur==='examen'?'on':''}">Examen</a><a href="#/documentos" class="${cur==='documentos'?'on':''}">Documentos</a><a href="#/plan-diabetes" class="${cur==='plan-diabetes'?'on':''}">Plan andaluz</a>`}
 function home(){nav('');
  const best=JSON.parse(localStorage.getItem('best')||'{}');
  app.innerHTML=`<a class="card" href="https://notebook.google.com/notebook/4e8e5e5b-f90d-4510-bbf5-45d76d250ee0" target="_blank" rel="noopener noreferrer" style="display:block;margin-bottom:22px;border-color:var(--or);border-width:2px;background:#f28c2826"><span class="tag">CUADERNO DESTACADO</span><h3>📓 EPA diabetes · cuaderno de estudio</h3><p class="sub">Abre el cuaderno de NotebookLM con los materiales sobre diabetes (se abre en una pestaña nueva).</p><span class="btn" style="margin-top:8px">Abrir cuaderno →</span></a><h1>${esc(C.titulo)}</h1><p class="sub">${esc(C.sub)}</p>
- <div class="grid">${C.uds.map(u=>`<a class="card" href="#/${u.id}"><div class="ic">${u.icon}</div><span class="tag">UNIDAD ${u.n}</span><h3>${esc(u.t)}</h3><p class="sub">Resumen · mapa · juegos · test${best[u.id]!=null?` · mejor: ${best[u.id]}%`:''}</p></a>`).join('')}
+ <div class="grid"><a class="card" href="#/plan-diabetes"><span class="tag">RECURSOS DE CONSULTA</span><h3>Plan Andaluz de Diabetes 2026–2030</h3><p class="sub">Plan vigente, antecedentes y revisión de enfermería en Atención Primaria.</p></a>${C.uds.map(u=>`<a class="card" href="#/${u.id}"><div class="ic">${u.icon}</div><span class="tag">UNIDAD ${u.n}</span><h3>${esc(u.t)}</h3><p class="sub">Resumen · mapa · juegos · test${best[u.id]!=null?` · mejor: ${best[u.id]}%`:''}</p></a>`).join('')}
  <a class="card" href="#/examen"><div class="ic">📝</div><span class="tag">REPASO</span><h3>Examen global</h3><p class="sub">Preguntas de todas las unidades, en orden aleatorio.</p></a><a class="card" href="#/documentos"><div class="ic">📚</div><span class="tag">MATERIAL</span><h3>Documentos del curso</h3><p class="sub">Abre las guías y artículos originales (Drive).</p></a></div>`}
 function mapSVG(m){const n=m.ramas.length,W=900,H=520,cx=W/2,cy=H/2;let s=`<svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa conceptual: ${esc(m.centro)}">`;
  const pos=m.ramas.map((r,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*300,cy+Math.sin(a)*185]});
@@ -37,5 +37,24 @@ function unit(id){const u=C.uds.find(x=>x.id===id);if(!u)return home();nav(id);
  const P=app.querySelectorAll('.panel');app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{app.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');P.forEach((p,k)=>p.classList.toggle('on',k===+b.dataset.p))})}
 function exam(){nav('examen');const all=C.uds.flatMap(u=>u.test);app.innerHTML=`<h1>📝 Examen global</h1><p class="sub">${all.length} preguntas de todas las unidades.</p><div id="q"></div>`;quiz($('#q'),all,'examen','Examen')}
 function docsPage(){nav('documentos');const g=(k,t)=>`<h3>${t}</h3><ul class="sum">${(C.docs||[]).filter(d=>k(d.u)).map(d=>`<li><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.t)}</a></li>`).join('')}</ul>`;app.innerHTML=`<h1>📚 Documentos del curso</h1><p class="sub">Material original de terceros (EASP, SEMERGEN, ADA). Las unidades se abren por el campus de la EASP (requiere acceso); el resto son enlaces oficiales.</p>${g(u=>/^UD/.test(u),'Unidades didácticas')}${g(u=>u==='ADA','Guías ADA 2026 y SEMERGEN')}`}
-function route(){const h=location.hash.replace(/^#\/?/,'');window.scrollTo(0,0);if(!h)home();else if(h==='examen')exam();else if(h==='documentos')docsPage();else unit(h)}
+function planDiabetes(){nav('plan-diabetes');app.innerHTML=`
+ <p class="tag">RECURSOS DE CONSULTA</p><h1>Plan Andaluz de Diabetes</h1>
+ <p class="sub">Material de apoyo formativo. No sustituye los protocolos ni los circuitos asistenciales del SAS.</p>
+ <h2>III Plan Integral de Diabetes de Andalucía · 2026–2030</h2>
+ <ul class="sum">
+  <li><a href="https://www.juntadeandalucia.es/organismos/presidenciasanidadyemergencias/consejeria/transparencia/planificacion-evaluacion-estadistica/planes/detalle/679528.html">Ficha oficial del plan vigente</a></li>
+  <li><a href="https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/PIDMA_v5%20maquetado.pdf">Texto íntegro del III Plan (PDF)</a></li>
+  <li><a href="https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Orden%20aprobaci%C3%B3n%20%288%29.pdf">Orden de aprobación (PDF)</a></li>
+ </ul>
+ <h2>Revisión rápida · 2024–2026</h2>
+ <div class="card"><h3>Actuación enfermera en diabetes en Atención Primaria</h3>
+ <p class="sub">Publicada el 11 de diciembre de 2026. Síntesis de ocho referencias sobre autocuidado, seguimiento y complicaciones, con foco en adultos con diabetes tipo 2. No es una revisión sistemática.</p>
+ <a class="btn" href="1-diabetes-enfermeria-revision-2024-2026.pdf">Abrir revisión rápida (PDF)</a></div>
+ <h2>Antecedentes</h2><p class="sub">Ediciones anteriores, separadas del plan vigente.</p>
+ <ul class="sum">
+  <li><a href="https://www.juntadeandalucia.es/export/drupaljda/salud_5af065335c108_pidma3.pdf">Actualización de 2016 (PDF)</a></li>
+  <li><a href="https://www.juntadeandalucia.es/export/drupaljda/salud_5af065335c151_pidma3_informe_ejecutivo.pdf">Informe ejecutivo de 2016 (PDF)</a></li>
+  <li><a href="https://www.juntadeandalucia.es/organismos/presidenciasanidadyemergencias/areas/sanidad/planificacion/planes-integrales/paginas/pidma-2009-2013.html">Archivo oficial del II Plan (2009–2013)</a></li>
+ </ul>`}
+function route(){const h=location.hash.replace(/^#\/?/,'');window.scrollTo(0,0);if(!h)home();else if(h==='examen')exam();else if(h==='documentos')docsPage();else if(h==='plan-diabetes')planDiabetes();else unit(h)}
 addEventListener('hashchange',route);route();
