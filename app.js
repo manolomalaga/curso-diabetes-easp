@@ -52,6 +52,25 @@ function planDiabetes(){nav('plan-diabetes');app.innerHTML=`
    <video class="vid" style="width:100%;aspect-ratio:16/9;background:#091731" controls playsinline preload="metadata" poster="pidma-2026-portada.jpg" aria-label="Resumen formativo del III Plan Andaluz de Diabetes"><source src="pidma-2026-video.mp4" type="video/mp4"></video>
    <p><a href="pidma-2026-video.mp4">Abrir el vídeo MP4</a></p>
  </section>
+ <section class="card" aria-labelledby="pidma-presentacion-larga" style="margin-top:20px">
+ <h2 id="pidma-presentacion-larga" style="margin-top:0">Presentación completa · 30 diapositivas</h2>
+ <p class="sub">Material formativo no oficial generado en NotebookLM. No sustituye los protocolos del SAS ni la valoración clínica individual. Las aclaraciones del visor acompañan al original allí donde hacen falta.</p>
+ <div id="pidma-30-visor" style="max-width:900px">
+ <p id="pidma-30-note" class="sub" role="status" hidden></p>
+ <img id="pidma-30-img" src="pidma-30/01.jpg" width="1217" height="685" loading="lazy" alt="Portada: III Plan Integral de Diabetes de Andalucía 2026–2030" style="display:block;width:100%;height:auto;border-radius:8px">
+ <div class="row" style="margin-top:10px"><button class="btn sec" id="pidma-30-prev" disabled>Anterior</button><span class="sub" id="pidma-30-count" aria-live="polite">Diapositiva 1 de 30</span><button class="btn sec" id="pidma-30-next">Siguiente</button></div>
+ </div>
+ </section>
+ <section class="card" aria-labelledby="pidma-presentacion-breve" style="margin-top:20px">
+ <h2 id="pidma-presentacion-breve" style="margin-top:0">Presentación breve · 13 diapositivas</h2>
+ <p class="sub">Versión de consulta del PowerPoint original. Material formativo no oficial.</p>
+ <div id="pidma-13-visor" style="max-width:900px;margin-bottom:14px">
+ <img id="pidma-13-img" src="pidma-13/01.jpg" width="1024" height="576" loading="lazy" alt="Portada: III Plan Integral de Diabetes de Andalucía 2026–2030" style="display:block;width:100%;height:auto;border-radius:8px">
+ <div class="row" style="margin-top:10px"><button class="btn sec" id="pidma-13-prev" disabled>Anterior</button><span class="sub" id="pidma-13-count" aria-live="polite">Diapositiva 1 de 13</span><button class="btn sec" id="pidma-13-next">Siguiente</button></div>
+ <p id="pidma-13-note" class="sub" role="status" hidden></p>
+ </div>
+ <div class="row"><a class="btn" href="pidma-presentacion-13-consulta.pdf">Abrir presentación (PDF)</a><a class="btn sec" href="pidma-presentacion-13.pptx" download>Descargar PowerPoint original</a></div>
+ </section>
  <h2>Revisión rápida · 2024–2026</h2>
  <div class="card"><h3>Actuación enfermera en diabetes en Atención Primaria</h3>
  <p class="sub">Publicada el 11 de diciembre de 2026. Síntesis de ocho referencias sobre autocuidado, seguimiento y complicaciones, con foco en adultos con diabetes tipo 2. No es una revisión sistemática.</p>
@@ -65,6 +84,18 @@ function planDiabetes(){nav('plan-diabetes');app.innerHTML=`
   <li><a href="https://www.juntadeandalucia.es/export/drupaljda/salud_5af065335c108_pidma3.pdf">Actualización de 2016 (PDF)</a></li>
   <li><a href="https://www.juntadeandalucia.es/export/drupaljda/salud_5af065335c151_pidma3_informe_ejecutivo.pdf">Informe ejecutivo de 2016 (PDF)</a></li>
   <li><a href="https://www.juntadeandalucia.es/organismos/presidenciasanidadyemergencias/areas/sanidad/planificacion/planes-integrales/paginas/pidma-2009-2013.html">Archivo oficial del II Plan (2009–2013)</a></li>
- </ul>`}
+ </ul>`;
+ const completeSlides=['Portada','Alcance y carácter programático','Evolución de los planes','Población destinataria y equidad','Carga de la diabetes','Diagnóstico estratégico','Tres líneas y diez programas','Línea I','Promoción de hábitos saludables','Prevención y riesgo de DM2','Diagnóstico precoz','Línea II','Educación terapéutica individual','Educación terapéutica grupal','Continuidad entre atención primaria y hospitalaria','Cribado de retinopatía','Pie diabético','Cribado renal','Tecnología y monitorización','Infancia y transición','Diabetes y gestación','Seguridad en situaciones complejas','Investigación e innovación','Formación y acreditación','Pacientes y cuidadores','Calendario y gobernanza','Seguimiento y evaluación','Cuadro de mando','Aplicación formativa en atención primaria','Fuentes y aviso formativo'];
+ const completeNotes={3:'La integración entre atención primaria y hospitalaria es una línea de trabajo del nuevo plan; esta presentación no acredita que la red esté ya plenamente integrada.',5:'El dato de 668.188 diagnósticos es de 2015. El plan también recoge para 2024 844.524 personas de todas las edades (9,57 %). La estimación de diabetes tipo 1 usa un indicador indirecto. Las cifras no tienen el mismo año, población ni método (pp. 34 y 43 del plan).',11:'Aclaración: la UE autorizó teplizumab el 8 de enero de 2026 para retrasar el estadio 3 de la diabetes tipo 1 a partir de los 8 años, con diagnóstico en estadio 2. La autorización europea, la financiación en España y la disponibilidad local son cuestiones distintas. Un cribado positivo no equivale a una indicación.',16:'El plan informa de un descenso histórico aproximado del 70 % en afiliación a la ONCE debida a retinopatía y en frecuencia de retinopatía entre sus miembros desde el inicio del programa. No es una estimación causal ni un resultado del plan 2026–2030 (plan, p. 69).',20:'La medida 6.1.6 incluye una comisión y una consulta conjunta de transición, con recaptación proactiva. El plan la describe como medida prevista, no acredita que ya se aplique en todos los centros.',21:'El acceso a sistemas automatizados se recoge como medida del plan para gestantes con DM1 o en programación activa de embarazo. La diapositiva no acredita su disponibilidad en todos los centros ni sustituye la valoración clínica.',26:'Corrección: el plan fue aprobado por Orden firmada el 13/11/2026. El Acuerdo del Consejo de Gobierno del 18/11/2026 tomó conocimiento de la aprobación.',28:'Los umbrales de HbA1c del cuadro de mando son indicadores de evaluación del plan, no metas aplicables a todos los pacientes.',29:'Estos datos históricos describen asociaciones; no prueban por sí solos que el cribado o el uso de sensores causaran los cambios, ni son resultados del plan 2026–2030.'};
+ function viewer(id,slides,notes){
+  let pos=0;const prev=$('#pidma-'+id+'-prev'),next=$('#pidma-'+id+'-next'),image=$('#pidma-'+id+'-img'),count=$('#pidma-'+id+'-count'),note=$('#pidma-'+id+'-note');
+  function move(n){pos=Math.max(0,Math.min(slides.length-1,n));image.src='pidma-'+id+'/'+String(pos+1).padStart(2,'0')+'.jpg';image.alt=slides[pos];count.textContent='Diapositiva '+(pos+1)+' de '+slides.length;prev.disabled=pos===0;next.disabled=pos===slides.length-1;note.textContent=notes[pos+1]||'';note.hidden=!note.textContent;}
+  prev.onclick=()=>move(pos-1);next.onclick=()=>move(pos+1);
+ }
+ const briefSlides=['Portada','Antecedentes','Alcance y destinatarios','Tres líneas y diez programas','Prevención y diagnóstico','Educación terapéutica','Coordinación de cuidados','Cribado de complicaciones','Tecnología y complejidad','Desarrollo profesional','Indicadores del plan','Contexto y acciones previstas','Fuentes y aviso formativo'];
+ const briefNotes={4:'La línea III agrupa la formación y el desarrollo profesional, la investigación y la innovación (programas 8–10). El seguimiento, la evaluación y el cuadro de mando tienen un apartado propio en el plan oficial (pp. 119–121).',8:'Fuente: III PIDMA 2026–2030, p. 112 (medidas 4.2.3 a 4.2.6 y 4.3.3) y p. 120 (tabla 7, indicadores). El plan prevé estas medidas; la diapositiva no acredita que estén implantadas. La sigla oficial es PDPRD.',11:'El título de la diapositiva sitúa el cuadro de mando en la línea III. En el plan oficial pertenece al apartado independiente «Seguimiento y evaluación» (pp. 119–121). Los valores de HbA1c que se muestran son indicadores de evaluación del plan, no objetivos terapéuticos individuales.'};
+ viewer(30,completeSlides,completeNotes);
+ viewer(13,briefSlides,briefNotes);
+}
 function route(){const h=location.hash.replace(/^#\/?/,'');window.scrollTo(0,0);if(!h)home();else if(h==='examen')exam();else if(h==='documentos')docsPage();else if(h==='plan-diabetes')planDiabetes();else unit(h)}
 addEventListener('hashchange',route);route();
