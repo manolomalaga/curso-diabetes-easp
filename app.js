@@ -50,6 +50,10 @@ function planDiabetes(){nav('plan-diabetes');app.innerHTML=`
  <div class="card"><h3>Actuación enfermera en diabetes en Atención Primaria</h3>
  <p class="sub">Publicada el 11 de diciembre de 2026. Síntesis de ocho referencias sobre autocuidado, seguimiento y complicaciones, con foco en adultos con diabetes tipo 2. No es una revisión sistemática.</p>
  <a class="btn" href="1-diabetes-enfermeria-revision-2024-2026.pdf">Abrir revisión rápida (PDF)</a></div>
+ <h2>Revisión de alcance · cinco años</h2>
+ <div class="card"><h3>III PIDMA 2026–2030: evidencia de los últimos cinco años</h3>
+ <p class="sub">Del 11 de diciembre de 2021 al 11 de diciembre de 2026. Incluye 38 referencias en APA 7, una matriz de aplicación en Atención Primaria y el registro reproducible de las búsquedas. No es una revisión exhaustiva.</p>
+ <div class="row"><a class="btn" href="2-revision-pidma-cinco-anos.html">Leer el informe</a><a class="btn sec" href="1-revision-pidma-cinco-anos.pdf">Abrir informe (PDF)</a></div></div>
  <h2>Antecedentes</h2><p class="sub">Ediciones anteriores, separadas del plan vigente.</p>
  <ul class="sum">
   <li><a href="https://www.juntadeandalucia.es/export/drupaljda/salud_5af065335c108_pidma3.pdf">Actualización de 2016 (PDF)</a></li>
